@@ -27,7 +27,7 @@ header h1 {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
     padding: 50px 20px;
 }
@@ -44,11 +44,11 @@ header h1 {
   margin-bottom: 30px; 
   font-size: 16px;
   color: #666;
-  font-style: italic;  
+  font-style: italic;
 }
 
 .profile-img {
-    width: 250px;
+    width: 200px;
     height: auto;
     flex-shrink: 0;
 }
@@ -60,11 +60,11 @@ header h1 {
 }
 
 .hero-content h2 {
-    font-size: 48px;
+    font-size: 24px;
     font-weight: bold;
-    text-transform: uppercase;
+    text-transform: none;
     margin-bottom: 0px;
-    letter-spacing: -1px;
+    letter-spacing: normal;
 }
 
 .hero-content p {
@@ -82,15 +82,30 @@ section {
 }
 
 section h3 {
-    font-size: 28px;
-    margin-bottom: 30px;
-    font-weight: normal;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.about h3 {
+    text-decoration-line: underline;
+    text-decoration-color: #6a74ce;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+    text-decoration-skip-ink: none;
+}
+
+.gallery h3,
+.projects-header h3 {
+    line-height: 1.2;
+    padding-bottom: 2px;
+    border-bottom: 3px solid #6a74ce;
 }
 
 
 .about {
-  margin-top: 40px;   
-  margin-bottom: 40px;
+  max-width: 760px;
+  margin: 40px auto;
 }
 
 section p {
@@ -100,6 +115,7 @@ section p {
 }
 
 .contact {
+    scroll-margin-top: 90px;
     text-align: center;
     padding: 40px 0;
     background-color: white;
@@ -116,21 +132,24 @@ section p {
 
 .projects-header {
     margin-top: 15px;
-    text-align: center;
-    margin-bottom: 100px;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.projects-header + .project-detail {
+    margin-top: 0;
 }
 
 .project-detail + .projects-header {
-    margin-top: 80px;
-    padding-top: 60px;
-    border-top: 1px solid #e5e5e5;
+    margin-top: 48px;
+    padding-top: 32px;
 }
 
 .projects-header h3 {
-    font-size: 42px;
+    font-size: 24px;
     font-weight: bold;
-    text-transform: uppercase;
-    margin-bottom: 10px;
+    text-transform: none;
+    margin-bottom: 0;
 }
 
 .projects-header p {
@@ -181,15 +200,16 @@ section p {
 
     .profile-img {
         width: 100%;
-        max-width: 300px;
+        max-width: 200px;
     }
 
     header {
         padding: 15px 20px;
     }
 
-    .hero-content h2 {
-        font-size: 32px;
+    .hero-content h2,
+    .projects-header h3 {
+        font-size: 24px;
     }
 
     .projects-grid {
@@ -236,13 +256,13 @@ section p {
 nav {
   text-align: center;
   margin: 20px 0;
-  font-family: 'Poppins', sans-serif; /* 구글폰트 적용 */
+  font-family: 'Poppins', sans-serif;
 }
 
 nav a {
   margin: 0 15px;
   text-decoration: none;
-  font-weight: 600;          /* 조금 두껍게 */
+  font-weight: 600;
   color: #099973;            /* 초록색 (emerald green) */
   transition: color 0.2s;
 }
@@ -277,9 +297,9 @@ nav a:hover {
 }
 
 .gallery h3 {
-  text-align: center;
+  text-align: left;
   margin-bottom: 10px;
-  font-size: 1.8em;
+  font-size: 24px;
 }
 
 .gallery-grid {
@@ -288,32 +308,71 @@ nav a:hover {
   gap: 20px;
 }
 
-.gallery-grid img {
-  width: 80%;       /* 칸 너비에 맞추기 */
-  height: auto;      /* 비율 유지 */
-  object-fit: contain;  /* 또는 아예 지워도 됨 */
+.gallery-item {
+  position: relative;
+  width: 80%;
+  align-self: start;
+  margin: 0;
+  overflow: hidden;
   border-radius: 10px;
-  display: block;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.gallery-grid img:first-child {
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-item:first-child img {
   aspect-ratio: 3022 / 4034;
   object-fit: cover;
 }
 
-
-.gallery-grid img:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+.gallery-item figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 28px 14px 14px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
 }
 
+.gallery-item figcaption span {
+  display: block;
+}
+
+.gallery-item:hover figcaption,
+.gallery-item:focus figcaption {
+  opacity: 1;
+}
+
+.gallery-item:focus-visible {
+  outline: 3px solid #099973;
+  outline-offset: 4px;
+}
+
+@media (hover: none) {
+  .gallery-item figcaption {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item figcaption {
+    transition: none;
+  }
+}
 
 .project-container {
   display: flex;
   gap: 20px;
   align-items: flex-start;
-  margin-bottom: 50px;
+  margin-bottom: 32px;
   flex-wrap: wrap; 
 }
 
@@ -322,22 +381,23 @@ nav a:hover {
   min-width: 280px;
 }
 
-.project-pdf iframe {
-  width: 95%;
-  height: 350px;
-  border: 2px solid #eee;
-  border-radius: 6px;
-}
-
-.project-pdf.landscape {
-  flex: 1 1 15%;
-  min-width: 280px;
-}
-
-.project-pdf.landscape iframe {
+.pdf-preview {
   width: 95%;
   height: 230px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #e5e5e5;
 }
+
+.project-pdf iframe {
+  display: block;
+  width: calc(100% + 32px);
+  height: 230px;
+  margin-left: -16px;
+  border: 0;
+}
+
 
 
 .project-text {
@@ -346,7 +406,41 @@ nav a:hover {
 }
 
 .project-text h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.3;
+  color: #222;
+}
+
+.project-text p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.project-text .project-authors {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #555;
+}
+
+.project-text .project-venue {
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #666;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-links .pdf-btn {
   margin-top: 0;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .pdf-btn {
@@ -357,8 +451,8 @@ nav a:hover {
   color: white;
   border-radius: 6px;
   text-decoration: none;
-  font-weight: 600;         /* 살짝 얇게 */
-  font-size: 0.85rem;       /* ← 글자 크기도 약간 줄임 */
+  font-weight: 600;
+  font-size: 0.85rem;
   transition: background 0.2s;
 }
 

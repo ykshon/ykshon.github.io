@@ -14,11 +14,25 @@ body {
 
 header {
     background-color: white;
-    padding: 15px 50px;
+    padding: 15px 20px;
     border-bottom: 1px solid #e0e0e0;
     position: sticky;
     top: 0;
     z-index: 100;
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+header h1 a {
+    color: inherit;
+    text-decoration: none;
 }
 
 header h1 {
@@ -89,7 +103,7 @@ section h3 {
 
 .about h3 {
     text-decoration-line: underline;
-    text-decoration-color: #6a74ce;
+    text-decoration-color: #099973;
     text-decoration-thickness: 3px;
     text-underline-offset: 5px;
     text-decoration-skip-ink: none;
@@ -99,7 +113,7 @@ section h3 {
 .projects-header h3 {
     line-height: 1.2;
     padding-bottom: 2px;
-    border-bottom: 3px solid #6a74ce;
+    border-bottom: 3px solid #099973;
 }
 
 
@@ -198,6 +212,20 @@ section p {
         flex-direction: column;
     }
 
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-inner nav {
+        gap: 10px 20px;
+        font-size: 14px;
+    }
+
+    .contact {
+        scroll-margin-top: 150px;
+    }
+
     .profile-img {
         width: 100%;
         max-width: 200px;
@@ -254,13 +282,15 @@ section p {
 }
 
 nav {
-  text-align: center;
-  margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 0;
   font-family: 'Poppins', sans-serif;
 }
 
 nav a {
-  margin: 0 15px;
+  margin: 0;
   text-decoration: none;
   font-weight: 600;
   color: #099973;            /* 초록색 (emerald green) */
@@ -447,7 +477,7 @@ nav a:hover {
   display: inline-block;
   padding: 4px 8px;
   margin-top: 10px;
-  background: #6a74ce;
+  background: rgba(181, 67, 67, 0.9);
   color: white;
   border-radius: 6px;
   text-decoration: none;
@@ -457,10 +487,18 @@ nav a:hover {
 }
 
 .pdf-btn:hover {
-  background: #573bbe;
+  background: #923333;
 }
 
- 
+.pdf-btn.acm-btn {
+  background: rgba(49, 95, 140, 0.9);
+}
+
+.pdf-btn.acm-btn:hover {
+  background: #24496e;
+}
+
+
 footer {
   text-align: center;
   padding: 20px;
